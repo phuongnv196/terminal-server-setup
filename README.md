@@ -15,8 +15,6 @@ running on the VPS (IIS, `tunnel.siuteam.com`, no token). Linux-only.
   Polls every 60s, wakes Muse once per down episode.
 - `tunnel-client/linux-x64/TunnelClient` — 64 MB self-contained .NET binary
   that registers a UID and forwards public requests to the local app port.
-- `tunnel-dotnet/` — the .NET source (server + client), so the binary can be
-  rebuilt with `dotnet publish` if needed.
 
 ## Install (fresh Linux VM)
 
