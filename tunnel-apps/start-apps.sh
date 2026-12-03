@@ -91,6 +91,17 @@ kill_tunnel_by_uid() { # kill_tunnel_by_uid <uid> — kill TunnelClient theo uid
   done
 }
 
+tunnel_stale() { # tunnel_stale <uid> — 0 neu client con chay nhung dang ky
+  # tren TunnelServer da chet: public URL tra 404 "Tunnel not found or offline".
+  # TUNNEL_PROBE_URL chi de test (tro toi server gia lap tra body 404 do).
+  local uid="$1" url="${TUNNEL_PROBE_URL:-https://$uid-tunnel.siuteam.com/}" body
+  body="$(curl -s -m 10 "$url" 2>/dev/null || true)"
+  case "$body" in
+    *"Tunnel not found or offline"*) return 0 ;;
+  esac
+  return 1
+}
+
 LAST_PID=""
 
 start_detached() { # start_detached <command> <cwd> <logfile> — pid vao $LAST_PID
@@ -152,9 +163,20 @@ while IFS= read -r app; do
     done
     if port_open "$port"; then echo "  port $port da mo"; else echo "  port $port CHUA mo, xem log"; fi
   fi
+  need_tunnel=0
   if tunnel_running "$uid"; then
-    echo "  tunnel $uid da chay, de yen"
+    if tunnel_stale "$uid"; then
+      echo "  tunnel $uid chay nhung stale (dang ky da chet), khoi dong lai"
+      kill_tunnel_by_uid "$uid"
+      sleep 1
+      need_tunnel=1
+    else
+      echo "  tunnel $uid da chay, de yen"
+    fi
   else
+    need_tunnel=1
+  fi
+  if [ "$need_tunnel" = 1 ]; then
     start_detached "$TUNNEL_CLIENT --server $SERVER --uid $uid --port $port" "$BASE" "$LOGS/$name.tunnel.log"
     pid="$LAST_PID"
     echo "$pid" > "$STATE/$name.tunnel.pid"
