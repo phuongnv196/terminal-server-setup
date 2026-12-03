@@ -3,7 +3,7 @@
 A small, token-authenticated terminal server intended to run behind the Muse TunnelClient.
 
 Live: https://termp9mzzvwx-tunnel.siuteam.com — port 3001, UID `termp9mzzvwx`
-(config in `~/workspace/tunnel-apps/config.json`, started via `restart-terminal.py`).
+(config in `~/workspace/tunnel-apps/config.json`, started via `restart-terminal.sh`).
 
 ## Command mode (current, since 2026-12-03 10:40 UTC)
 
@@ -22,8 +22,8 @@ traffic while typing). Pressing Enter sends the whole line as one
 - `app.js` is served fresh on each page load (`cache-control: no-store`), so UI
   changes apply after F5 without restarting the server.
 - `terminal-ui.js` now only serves static files and auth (Bearer header once,
-  then a 1-hour `terminal_session` cookie). `pty-bridge.py` is leftover from
-  the old interactive mode and is no longer used.
+  then a 1-hour `terminal_session` cookie). `pty-bridge.py` from the old
+  interactive mode was deleted 2026-12-03 (trash, recoverable to 2027-01-02).
 
 ## API
 
