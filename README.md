@@ -23,7 +23,7 @@ running on the VPS (IIS, `tunnel.siuteam.com`, no token). Linux-only.
 ```bash
 # 0. Prerequisites: Node 24 (put it at ~/node24 so it survives VM resets).
 #    No Python needed — the launcher is pure bash.
-# 1. Clone (repo is private — log in once with `gh auth login` first):
+# 1. Clone (repo is public — no login needed):
 git clone https://github.com/phuongnv196/terminal-server-setup.git ~/workspace/terminal-server-setup
 cd ~/workspace/terminal-server-setup
 # 2. Lay out the files where the launcher expects them:
